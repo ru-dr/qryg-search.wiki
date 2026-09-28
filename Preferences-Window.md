@@ -11,4 +11,4 @@ Open it with `yags prefs`, or from the Extensions app.
 | **Bookmarks** | Add bookmarks (name and target, with file and folder pickers), see them all, delete them |
 | **About** | Version, credits, licence |
 
-Everything here writes the same settings as the [[CLI Reference|CLI]] and applies live.
+Everything here writes the same settings as the [[CLI|CLI Reference]] and applies live.

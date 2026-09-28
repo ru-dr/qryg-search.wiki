@@ -1,6 +1,6 @@
 # Configuration
 
-Every setting applies **live**, with no log out needed. Change settings with the [[CLI Reference|yags CLI]] or the [[Preferences Window]].
+Every setting applies **live**, with no log out needed. Change settings with the [[yags CLI|CLI Reference]] or the [[Preferences Window]].
 
 ```bash
 yags list            # every setting and its current value
