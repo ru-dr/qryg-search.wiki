@@ -1,0 +1,46 @@
+# yags — Yet Another GNOME Search
+
+A macOS-inspired, keyboard-driven launcher for GNOME Shell 48 to 51 on Wayland, with PowerToys Run style plugins.
+
+Press `Super + Space`, type, press `Enter`.
+
+## What it does
+
+| | |
+|---|---|
+| **Search everything** | Apps, system actions, Settings panels, files, contacts, open windows, bookmarks, and any app that plugs into GNOME search |
+| **Calculator and dev tools** | Math, hex/binary/octal, bitwise, units, currency, hashes, base64, UUIDs, timestamps, colours |
+| **Shell** | `> pwd` shows live output as you type, and `Enter` runs any command in your terminal |
+| **Bookmarks** | Your own shortcuts to files, folders, network locations, commands and sites |
+| **Web** | Search the web from anywhere, open URLs, site shortcuts like `yt`, `gh`, `w` |
+| **Mac look** | Floating pill bar, Top Hit, inline completion, preview pane, filter buttons |
+| **Configurable** | The `yags` CLI and a preferences window. Every setting applies live |
+
+## Start here
+
+1. [[Installation]]
+2. [[Getting Started]]
+3. [[Prefixes]], the fastest way to reach one plugin
+
+## Plugins
+
+- [[Calculator]] (math, bases, units, currency, generators, time)
+- [[Colors]]
+- [[Shell]]
+- [[Files]]
+- [[Bookmarks]]
+- [[Web Search]]
+- [[Windows]]
+- [[Clipboard]]
+- [[Search Sources]], to turn any source on or off
+
+## Reference
+
+- [[Look and Feel]]
+- [[Keyboard Shortcuts]]
+- [[Configuration]]
+- [[CLI Reference]]
+- [[Preferences Window]]
+- [[Privacy and Security]]
+- [[Troubleshooting]]
+- [[Development]]
