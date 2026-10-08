@@ -1,6 +1,6 @@
 # Shell
 
-Prefix with `>` to run shell commands.
+Prefix with `>` to run shell commands. The space is optional (`>pwd` works). The shell never runs without its prefix.
 
 ```
 > pwd
@@ -20,7 +20,7 @@ Prefix with `>` to run shell commands.
 Commands run from your home folder. The terminal is auto-detected (ptyxis, kgx, gnome-terminal, kitty, alacritty, foot, wezterm, konsole, xterm). Pick one with:
 
 ```bash
-yags set terminal kitty
+yags plugin config shell terminal kitty    # or: yags set terminal kitty
 ```
 
 ## Live output
@@ -49,14 +49,16 @@ Running commands while you type is risky: on the way to typing `> rm -rf build` 
 Change the list, carefully:
 
 ```bash
-yags set shell-preview-commands 'pwd, ls, date, git status'
+yags plugin config shell preview-commands 'pwd, ls, date, git status'
 ```
 
 Turn live output off:
 
 ```bash
-yags feature off shell-preview
+yags plugin config shell live-preview off
 ```
+
+These settings are also under Shell in Preferences → Plugins.
 
 ## Command bookmarks
 

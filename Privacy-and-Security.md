@@ -4,14 +4,18 @@
 
 | Feature | Request | Turn it off |
 |---|---|---|
-| Currency conversion | `https://open.er-api.com/v6/latest/USD`, at most every 12 hours, only when you type a currency conversion | `yags feature off currency` |
-| Web search row, site shortcuts, URLs | Only when you press `Enter` on them, and they open in your browser | `yags feature off web-fallback` |
+| Currency conversion | `https://open.er-api.com/v6/latest/USD`, at most every 12 hours, only when you type a currency conversion | `yags plugin disable currency` |
+| Web search row, site shortcuts, URLs | Only when you press `Enter` on them, and they open in your browser | `yags plugin config web fallback off` (the row only) |
 
-Nothing else leaves your machine. File search, bookmarks, the calculator and everything else run locally.
+Nothing else in the bundled plugins leaves your machine. File search, bookmarks, the calculator and everything else run locally.
+
+## Plugins you install
+
+Plugins run with your user permissions, and a JavaScript plugin runs inside GNOME Shell. Only install plugins you trust, and read the code first. `yags plugin install` warns about this. See [[Plugins]].
 
 ## Clipboard
 
-Clipboard history only appears with the `:` prefix or the Clipboard filter, **never in normal results**.
+Clipboard history only appears with the `clip` prefix or the Clipboard filter, **never in normal results**.
 
 ## Shell live preview
 
@@ -23,12 +27,13 @@ Commands after `>` can show their output as you type. To keep that safe:
 - Each preview is limited to 2 seconds and 6000 characters of output.
 - Everything else runs only when you press `Enter`.
 
-Add commands to the allowlist only if they can't change anything, whatever their arguments. `yags feature off shell-preview` disables live output entirely.
+Add commands to the allowlist only if they can't change anything, whatever their arguments. `yags plugin config shell live-preview off` disables live output entirely.
 
 ## Files yags writes
 
 - `~/.config/yags/bookmarks.json`, your bookmarks
 - `~/.cache/yags/custom.css`, generated from your look settings (a fixed size, rewritten on change)
-- `~/.cache/yags/rates.json`, currency rates (a fixed size)
+- `~/.cache/yags/plugins/currency/rates.json`, currency rates (a fixed size)
+- `~/.cache/yags/plugins/<id>/` and `~/.config/yags/plugins/<id>/`, for any plugin that uses them
 
 yags writes no logs of its own.

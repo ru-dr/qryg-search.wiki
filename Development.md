@@ -3,66 +3,70 @@
 ## Layout
 
 ```
-extension.js                entry point: shortcut, popup lifecycle
-prefs.js, prefs/            preferences window (GTK/Adw only)
-bin/yags                    Python CLI
-schemas/                    GSettings schema
+extension.js                entry point
+prefs.js, prefs/            preferences window (GTK/Adw only), one file per page
 stylesheet.css              base styles (mac and powertoys)
-lib/core/
-  keybinding.js             global shortcut grab
-  customStyle.js            live CSS from look settings
-  bookmarks.js              bookmark store, shared by shell and prefs
-lib/overview/
-  searchStealer.js          takes over the Overview search entry and results
-  thumbnails.js             workspace thumbnail tweaks
-lib/popup/
-  widget/yagsPopup.js       popup actor, open/close
-  components/features.js    bar, filters, completion, shortcuts, row actions
-  components/macResults.js  result sections, Top Hit, filtering, ordering
-  components/previewPane.js preview pane
-  components/positioner.js  placement and open animation
-  behavior/                 close defense, signals, theme, idle helpers
-lib/search/
-  fileProvider.js           plocate plus recent and fresh files
-  calcProvider.js           calculator, units, currency, generators, colours
-  calc/engine.js            expression parser, unit tables (pure JS)
-  calc/color.js             colour parsing and conversion (pure JS)
-  toolProviders.js          shell, windows, web, bookmarks plugins
-  clipboardProvider.js      Copyous history
+schemas/                    GSettings schema
+bin/yags                    CLI launcher, runs cli/yags
+cli/yags/                   the yags CLI (Python)
+  commands.py               every subcommand
+  plugins.py                plugin list, keywords, settings, new, install
+  sources.py                search sources (yags source)
+  settings.py               reads and writes GSettings through the schema
+  doctor.py                 yags doctor
+  bookmarks.py              bookmark store
+  install.py                install, uninstall
+lib/app.js                  wires everything together
+lib/core/                   config, global shortcut, patcher, generated CSS, theme, bookmarks
+lib/overview/               taking over the Overview search, workspace thumbnail tweaks
+lib/results/                result sections, layout and ordering, preview pane, filter scope
+lib/launcher/               the window, search bar, keys, completion, row actions, placement
+lib/plugins/                the plugin host: manifest checks, manager, JS and script providers, api, settings
+plugins/                    bundled plugins, one folder each (calc, units, currency, colors, ...)
+examples/plugins/           example plugins (hello, emoji)
+tests/                      node tests (*.test.mjs) and Python CLI tests (test_*.py)
+docs/PLUGINS.md             the plugin guide
 ```
 
 ## How it works
 
-yags reuses GNOME Shell's own search. On enable, it moves the Overview's search entry and results view into its popup, and:
+yags reuses GNOME Shell's own search. On enable, it moves the Overview's search entry and results view into its own window, and:
 
-- replaces each provider's display with a titled list section (`MacSearchSection`)
-- registers its own in-process search providers (calculator, files, shell, …)
-- wraps `_doProviderSearch` so disabled sources and prefix modes skip querying
-- keeps the web, shell, clipboard and file sources at the end of the order
+- replaces each provider's display with a titled list section (`ResultSection`)
+- loads every plugin from `plugins/` and `~/.local/share/yags/plugins/` and registers each one as a search provider
+- wraps `_doProviderSearch` so disabled sources, prefixes and filters skip querying
+- orders providers by each plugin's `position` and `priority`: `top`, then apps, then `after-apps`, then GNOME's providers, then `bottom`
 
-On disable, everything is put back.
+On disable, everything is put back. Plugins are reloaded live when the `plugins-reload` setting changes (`yags plugin reload` or the Reload button).
 
 ## Working on it
 
 ```bash
-./bin/yags install --link    # symlink the checkout
+npm install                  # ESLint, for make lint
+make link                    # install as a symlink (same as ./bin/yags install --link)
 # edit code, then log out and back in (Wayland can't reload extensions)
 ```
 
-Style and settings changes apply live, without a log out.
+Style, settings and plugin changes apply live, without a log out. See [[Writing Plugins]] for what reloads and what doesn't.
 
-Before committing:
+## Make targets
+
+| Target | Does |
+|---|---|
+| `make check` | `syntax`, `schema`, `lint` and `test` together. Run it before committing |
+| `make syntax` | `node --check` on every JS file, `py_compile` on the CLI |
+| `make schema` | `glib-compile-schemas --strict --dry-run schemas/` |
+| `make lint` | ESLint on `lib`, `plugins`, `prefs`, `examples`, `tests` (needs `npm install`) |
+| `make test` | `node --test tests/*.test.mjs` and the Python `unittest` suite |
+| `make install` | `./bin/yags install` |
+| `make link` | `./bin/yags install --link` |
+| `make zip` | Build `yags@ru-dr.shell-extension.zip` for extensions.gnome.org |
+| `make clean` | Remove the zip and the compiled schema |
+
+The calculator engine and colour module are pure JS and can be tried with node:
 
 ```bash
-for f in $(find lib prefs -name '*.js') extension.js prefs.js; do node --check "$f"; done
-glib-compile-schemas --strict schemas/
-python3 -m py_compile bin/yags
-```
-
-The calculator engine and colour module are pure JS and can be tested with node:
-
-```bash
-node -e "import('./lib/search/calc/engine.js').then(E => console.log(E.evaluate('0xff | 0b1').value))"
+node -e "import('./plugins/calc/engine.js').then(E => console.log(E.evaluate('0xff | 0b1').value))"
 ```
 
 ## Testing without logging out

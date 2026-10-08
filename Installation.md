@@ -23,7 +23,7 @@ yags enable
 yags doctor
 ```
 
-`yags doctor` checks plocate, the clipboard manager, and shortcut conflicts.
+`yags doctor` checks plocate, the clipboard manager, shortcut conflicts, and prefixes used by two plugins.
 
 ## Development install
 

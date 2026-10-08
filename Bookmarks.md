@@ -12,7 +12,7 @@ yags keeps its own list of bookmarks, separate from your browser and file manage
 
 The type is detected automatically.
 
-Bookmarks show up in normal searches by name, target or tag. Use `*` to see only bookmarks, or `* ` alone to list them all.
+Bookmarks show up in normal searches by name, target or tag. Use `*` to see only bookmarks, or `*` alone to list them all. The prefix can be changed with `yags keyword bookmarks …` (see [[Prefixes]]); adding then uses the new prefix followed by `+`.
 
 ## Adding
 

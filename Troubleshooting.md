@@ -24,10 +24,19 @@ yags replaces the Overview search anyway, so nothing changes visually.
 Files directly in your home folder and the usual subfolders appear right away. Deeper paths wait for the daily plocate index. Refresh it now with `sudo updatedb`.
 
 ### No currency results
-Check your internet connection. Rates are cached for 12 hours, and a failed fetch retries after 10 minutes. `yags feature on currency` makes sure it's enabled.
+Check your internet connection. Rates are cached for 12 hours, and a failed fetch retries after 10 minutes. `yags plugin enable currency` makes sure it's enabled.
 
 ### A source I don't want (contacts, calendar, …)
-`yags provider off contacts`. See [[Search Sources]].
+`yags source off contacts`. See [[Search Sources]].
+
+### A plugin doesn't load
+It is listed under **Not loaded** in Preferences → Plugins, with the reason. `yags plugin list` shows every plugin and its state, and `journalctl --user -f -o cat | grep yags` shows its log. Fix the manifest, then `yags plugin reload`. See [[Writing Plugins]].
+
+### A prefix does nothing
+Word prefixes need a space: `f report`, not `freport`. `yags keyword` lists the current prefixes, and `yags doctor` reports two plugins sharing one. See [[Prefixes]].
+
+### Code changes don't apply
+On Wayland, GNOME Shell only reloads extension code at login. Settings and plugin reloads (`yags plugin reload`) are live.
 
 ### Customisations look unchanged
 Changes apply instantly, but only to the active style. `corner-radius` sets the card, and the bar, rows and preview follow it. Check `yags style` and `yags list`.

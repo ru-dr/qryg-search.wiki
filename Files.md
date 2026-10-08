@@ -1,11 +1,13 @@
 # Files
 
-File results appear in normal searches (after two characters), or only file results with `?`:
+File results appear in normal searches (after two characters), or only file results with `f` and a space:
 
 ```
-? report
-? cs6650 syllabus
+f report
+f cs6650 syllabus
 ```
+
+`f` is a word prefix, so `firefox` is not a file search. Change it with `yags keyword files /` (see [[Prefixes]]).
 
 ## How it searches
 
@@ -21,16 +23,18 @@ Results are ranked by:
 - **depth:** shallow paths first
 - **favoured folders:** home, Desktop, Documents, Downloads, Pictures, Music, Videos
 
-Hidden files and folders, `node_modules`, `__pycache__`, `site-packages`, `vendor`, `target`, `venv` and the Trash are skipped.
+Hidden files and folders, `node_modules`, `__pycache__`, `site-packages`, `dist-packages`, `vendor`, `target`, `venv` and the Trash are skipped.
 
 ## Excluding paths
 
 Package caches and SDKs are excluded by default: `/go/pkg/mod/`, `/sdk/`, `/.cargo/`, `/.rustup/`.
 
 ```bash
-yags set exclude-paths '/go/pkg/mod/, /sdk/, /node_modules/, /Android/'
+yags plugin config files exclude-paths '/go/pkg/mod/, /sdk/, /node_modules/, /Android/'
 yags reset exclude-paths
 ```
+
+`yags set exclude-paths …` does the same. It is also under Files in Preferences → Plugins.
 
 ## Actions
 
@@ -56,5 +60,5 @@ sudo updatedb
 ## Turning it off
 
 ```bash
-yags feature off file-search
+yags plugin disable files
 ```

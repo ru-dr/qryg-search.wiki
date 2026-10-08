@@ -7,6 +7,8 @@
 - [[Keyboard Shortcuts]]
 
 **Plugins**
+- [[Plugins]]
+- [[Writing Plugins]]
 - [[Calculator]]
 - [[Colors]]
 - [[Shell]]

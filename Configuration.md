@@ -29,13 +29,24 @@ yags reset KEY       # or: yags reset --all
 | Setting | Default | Meaning |
 |---|---|---|
 | `toggle-shortcut` | `<Super>space` | Use `yags shortcut super+space` |
-| `disabled-providers` | GNOME Calculator | See [[Search Sources]] (`yags provider`) |
-| `currencies` | `USD, EUR, INR, GBP` | Targets for `100 eur` |
-| `search-engine` | Google | URL with `%s` |
-| `web-shortcuts` | 12 sites | `key\|Name\|url` entries, see [[Web Search]] |
-| `terminal` | auto | ptyxis, kgx, gnome-terminal, kitty, alacritty, foot, wezterm, konsole, xterm |
-| `shell-preview-commands` | read-only list | See [[Shell]] |
-| `exclude-paths` | Go, SDK, Cargo, Rustup | See [[Files]] |
+| `disabled-providers` | GNOME Calculator | Sources and plugins that are off. See [[Search Sources]] (`yags source`) |
+| `keywords` | `{}` | Your prefix changes, as JSON. Use `yags keyword` (see [[Prefixes]]) |
+| `plugin-settings` | `{}` | Settings of plugins that don't map to a key below, as JSON. Use `yags plugin config` |
+
+## Plugin settings
+
+These belong to bundled plugins. They can be changed with `yags set`, with `yags plugin config PLUGIN KEY VALUE`, or under the plugin in Preferences → Plugins.
+
+| Setting | Plugin setting | Default | Meaning |
+|---|---|---|---|
+| `currencies` | `currency currencies` | `USD, EUR, INR, GBP` | Targets for `100 eur` |
+| `search-engine` | `web engine` | Google | URL with `%s` |
+| `web-shortcuts` | `web shortcuts` | 12 sites | `key\|Name\|url` entries, see [[Web Search]] |
+| `feature-web-fallback` | `web fallback` | on | "Search the web" row on every search |
+| `terminal` | `shell terminal` | auto | ptyxis, kgx, gnome-terminal, kitty, alacritty, foot, wezterm, konsole, xterm |
+| `shell-preview-commands` | `shell preview-commands` | read-only list | See [[Shell]] |
+| `feature-shell-preview` | `shell live-preview` | on | Live shell output |
+| `exclude-paths` | `files exclude-paths` | Go, SDK, Cargo, Rustup | See [[Files]] |
 
 Lists are comma-separated on the command line:
 
@@ -60,15 +71,12 @@ yags feature on all
 | `filters` | Filter buttons and `Super + 1` to `4` |
 | `remember-query` | Remember the last search |
 | `bounce` | Spring on open |
-| `file-search` | File search |
-| `clipboard` | Clipboard filter |
 | `file-actions` | `Super + Enter` and `Super + C` |
 | `calculator-style` | Answer-first rows for GNOME Calculator |
 | `keywords` | [[Prefixes]] |
 | `row-actions` | Buttons on the selected row |
-| `currency` | Currency conversion (and its network requests) |
-| `web-fallback` | "Search the web" row on every search |
-| `shell-preview` | Live shell output |
+
+File search, clipboard and currency are plugins now, so they are turned off with `yags plugin disable files` (or `clipboard`, `currency`). See [[Plugins]].
 
 ## Where things are stored
 
@@ -77,4 +85,6 @@ yags feature on all
 | Settings | dconf, `/org/gnome/shell/extensions/yags/` |
 | Bookmarks | `~/.config/yags/bookmarks.json` |
 | Generated theme | `~/.cache/yags/custom.css` (rewritten whenever you change a look setting) |
-| Currency rates | `~/.cache/yags/rates.json` |
+| Currency rates | `~/.cache/yags/plugins/currency/rates.json` |
+| Your plugins | `~/.local/share/yags/plugins/` |
+| Plugin cache and config | `~/.cache/yags/plugins/<id>/`, `~/.config/yags/plugins/<id>/` |

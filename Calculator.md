@@ -1,6 +1,8 @@
 # Calculator
 
-The calculator answers as soon as a query looks like math, a conversion or a generator keyword. Use `=` to force it (`= 2pi`). `Enter` copies the answer.
+The calculator answers as soon as a query looks like math, a conversion or a generator keyword. No prefix is needed: `2^10/3`, `sqrt 2` and `2pi` all work on their own. `=` shows only calculator results, and makes it answer things that don't look like math by themselves, such as `= pi`. `Enter` copies the answer.
+
+Math, units, currency, generators, time and colours are separate plugins (`calc`, `units`, `currency`, `generators`, `time`, `colors`). Each can be turned off with `yags plugin disable NAME`. See [[Plugins]].
 
 ## Math
 
@@ -13,7 +15,7 @@ The calculator answers as soon as a query looks like math, a conversion or a gen
 | `10 mod 3`, `10 % 3` | `1` |
 | `5!` | `120` |
 | `1/3` | `0.333333333333333` |
-| `2pi`, `3(4+1)` | Implicit multiplication (use `=` when there's no operator) |
+| `2pi`, `3(4+1)` | Implicit multiplication |
 
 **Functions:** `sqrt cbrt abs exp sin cos tan asin acos atan atan2 sinh cosh tanh ln log log2 log10 floor ceil round trunc sign min max pow hypot gcd lcm avg sum deg rad fact`
 
@@ -69,9 +71,9 @@ Examples: `10 km to mi`, `100 f in c`, `1 GiB to MB`, `100 Mb to MB`, `60 mph to
 | `100 eur` | Converted into every currency in your `currencies` list |
 | `20$ to €` | The symbols `$ € £ ¥ ₹` work too |
 
-- Rates come from open.er-api.com. They're cached in `~/.cache/yags/rates.json` and refreshed at most every 12 hours. A failed fetch retries after 10 minutes.
-- Set your list: `yags set currencies 'USD, EUR, INR'`
-- Turn it off (no network requests at all): `yags feature off currency`
+- Rates come from open.er-api.com. They're cached in `~/.cache/yags/plugins/currency/rates.json` and refreshed at most every 12 hours. A failed fetch retries after 10 minutes.
+- Set your list: `yags plugin config currency currencies 'USD, EUR, INR'` (or `yags set currencies …`)
+- Turn it off (no network requests at all): `yags plugin disable currency`
 
 ## Generators
 
@@ -99,4 +101,4 @@ See [[Colors]].
 
 ## GNOME Calculator
 
-GNOME Calculator's own search source is **off by default**, because this plugin covers it. Turn it back on with `yags provider on calculator`. Its answers then use the answer-first style too (`yags feature off calculator-style` shows them GNOME's way).
+GNOME Calculator's own search source is **off by default**, because this plugin covers it. Turn it back on with `yags source on calculator`. Its answers then use the answer-first style too (`yags feature off calculator-style` shows them GNOME's way).
