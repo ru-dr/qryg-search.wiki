@@ -6,7 +6,7 @@ Press `Super + Space`, type, press `Enter`.
 
 ## What it does
 
-| | |
+| Feature | What you get |
 |---|---|
 | **Search everything** | Apps, system actions, Settings panels, files, contacts, open windows, bookmarks, and any app that plugs into GNOME search |
 | **Calculator and dev tools** | Math with no `=` needed, hex/binary/octal, bitwise, units, currency, hashes, base64, UUIDs, timestamps, colours |

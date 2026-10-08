@@ -47,23 +47,23 @@ A plugin's results show in normal searches when `global` is true. They always sh
 
 | Field | Required | Default | Meaning |
 |---|---|---|---|
-| `id` | yes | | Lowercase letters, digits and dashes, up to 41 characters. Unique |
-| `name` | yes | | Section title and name in preferences |
-| `type` | yes | | `"js"` or `"script"` |
-| `main` | yes* | | `js`: the module (`.js`). `script`: an executable in the folder |
-| `command` | | | `script` only: an argv array used instead of `main`, e.g. `["node", "plugin.mjs"]` |
-| `api` | | | `1` |
-| `keyword` | | none | Default prefix, 1 to 12 characters without spaces |
-| `global` | | `true` | Show results without the prefix. Use `false` for noisy or slow plugins |
-| `position` | | `"bottom"` | `"top"` (above apps), `"after-apps"`, or `"bottom"` (after GNOME's providers) |
-| `priority` | | `50` | Order within a position. Lower comes first |
-| `category` | | `"general"` | `"apps"`, `"files"`, `"actions"`, `"clipboard"` or `"general"`. Ties the plugin to a filter |
-| `minQueryLength` | | `1` | Shortest query sent without the prefix. With the prefix, it is always sent |
-| `completion` | | `true` | Whether the top result's title can be the inline completion |
-| `timeout` | | `1500` | `script` only: time limit in ms, 100 to 10000 |
-| `icon` | | an add-on icon | Default icon for results and preferences |
-| `description`, `version`, `author` | | | Shown in preferences and `yags plugin info` |
-| `settings` | | `[]` | See [Settings](#settings) |
+| `id` | yes | — | Lowercase letters, digits and dashes, up to 41 characters. Unique |
+| `name` | yes | — | Section title and name in preferences |
+| `type` | yes | — | `"js"` or `"script"` |
+| `main` | yes* | — | `js`: the module (`.js`). `script`: an executable in the folder |
+| `command` | no | — | `script` only: an argv array used instead of `main`, e.g. `["node", "plugin.mjs"]` |
+| `api` | no | — | `1` |
+| `keyword` | no | none | Default prefix, 1 to 12 characters without spaces |
+| `global` | no | `true` | Show results without the prefix. Use `false` for noisy or slow plugins |
+| `position` | no | `"bottom"` | `"top"` (above apps), `"after-apps"`, or `"bottom"` (after GNOME's providers) |
+| `priority` | no | `50` | Order within a position. Lower comes first |
+| `category` | no | `"general"` | `"apps"`, `"files"`, `"actions"`, `"clipboard"` or `"general"`. Ties the plugin to a filter |
+| `minQueryLength` | no | `1` | Shortest query sent without the prefix. With the prefix, it is always sent |
+| `completion` | no | `true` | Whether the top result's title can be the inline completion |
+| `timeout` | no | `1500` | `script` only: time limit in ms, 100 to 10000 |
+| `icon` | no | an add-on icon | Default icon for results and preferences |
+| `description`, `version`, `author` | no | — | Shown in preferences and `yags plugin info` |
+| `settings` | no | `[]` | See [Settings](#settings) |
 
 \* Script plugins use either `main` or `command`.
 
@@ -100,9 +100,9 @@ export default class Weather {
 | Method | Required | Called |
 |---|---|---|
 | `query(ctx)` | yes | For each search. Returns an array of results, or a Promise of one |
-| `activate(result, action)` | | When a result has no `run` or `activate`. `action` is an action `id` or `null`. Return effects or `null` |
-| `available()` | | Return `false` to hide the plugin's filter button, e.g. when a dependency is missing |
-| `destroy()` | | On reload, disable and logout. Cancel timers and disconnect signals here |
+| `activate(result, action)` | no | When a result has no `run` or `activate`. `action` is an action `id` or `null`. Return effects or `null` |
+| `available()` | no | Return `false` to hide the plugin's filter button, e.g. when a dependency is missing |
+| `destroy()` | no | On reload, disable and logout. Cancel timers and disconnect signals here |
 
 The `query` context:
 
