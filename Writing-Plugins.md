@@ -60,7 +60,8 @@ A plugin's results show in normal searches when `global` is true. They always sh
 | `category` | no | `"general"` | `"apps"`, `"files"`, `"actions"`, `"clipboard"` or `"general"`. Ties the plugin to a filter |
 | `minQueryLength` | no | `1` | Shortest query sent without the prefix. With the prefix, it is always sent |
 | `completion` | no | `true` | Whether the top result's title can be the inline completion |
-| `timeout` | no | `1500` | `script` only: time limit in ms, 100 to 10000 |
+| `timeout` | no | `1500` | `script` only: time limit per request in ms, 100 to 10000 |
+| `persistent` | no | `false` | `script` only: keep one process running (see below) |
 | `icon` | no | an add-on icon | Default icon for results and preferences |
 | `description`, `version`, `author` | no | — | Shown in preferences and `yags plugin info` |
 | `settings` | no | `[]` | See [Settings](#settings) |
@@ -181,6 +182,19 @@ case "$1" in
 esac
 ```
 
+## Long-running script plugins
+
+With `"persistent": true`, yags runs `<main> serve` once and keeps it running. Each request is one JSON line on stdin with an `id`, and each reply is one JSON line on stdout with the same `id`. Flush after every line.
+
+```
+→ {"id": 7, "method": "query", "query": "fire", "settings": {}}
+← {"id": 7, "results": [{"title": "🔥 fire", "copy": "🔥"}]}
+```
+
+- The process can send `{"method": "refresh"}` to search again, or `{"method": "log", "message": "…"}`.
+- yags restarts it when it exits. It gives up after three crashes in a minute, until plugins are reloaded.
+- It is stopped on reload, disable and logout.
+
 ## Results
 
 Only `title` is required. JavaScript results can use functions where noted. Script results are plain JSON.
@@ -199,8 +213,13 @@ Only `title` is required. JavaScript results can use functions where noted. Scri
 | `path` | A file path. Enables *Show in folder* and is the copy fallback |
 | `bookmark`, `bookmarkName` | Enables `Ctrl + D` and ☆. The target can be a path, URL or `> command` |
 | `kind` | The line under the title in the preview. Defaults to the plugin name |
+| `score` | 0 to 100, how good the match is. See Ranking below |
 
 Up to 50 results are kept per query. `Enter` runs the first that exists: `run()`, then `activate` effects, then the plugin's `activate(result, null)`, then copying `copy`. The window closes afterwards.
+
+## Ranking
+
+Sections are ordered by score. A section without scored results uses its base score: `top` plugins 90, apps 80, `after-apps` plugins 70, GNOME providers 50, `bottom` plugins 30. A section with scored results uses its best score, so a strong match from any plugin can become the Top Hit. Without scores, the order is unchanged.
 
 ## Effects
 

@@ -31,6 +31,7 @@ yags plugin config web               # show settings
 yags plugin config web engine 'https://duckduckgo.com/?q=%s'
 yags plugin install https://github.com/you/yags-plugin-x
 yags plugin install ./my-plugin --link   # symlink a local folder
+yags plugin update                       # update installed plugins from their source
 yags plugin remove x                 # user plugins only; bundled ones can be disabled
 yags plugin reload                   # pick up changes without logging out
 yags plugin dir                      # print the user plugins folder

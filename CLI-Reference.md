@@ -78,7 +78,8 @@ See [[Prefixes]].
 | `yags plugin config ID` | Show its settings |
 | `yags plugin config ID KEY [VALUE]` | Print or change one setting |
 | `yags plugin new ID [--type js\|script] [--lang python\|bash]` | Create a plugin in `~/.local/share/yags/plugins/ID` from a template |
-| `yags plugin install SOURCE [--link]` | Install from a git URL or a local folder (`--link` symlinks a local folder) |
+| `yags plugin install SOURCE [--link]` | Install from a git URL or a local folder (`--link` symlinks a local folder). Refuses plugins that need a newer plugin API |
+| `yags plugin update [ID…]` | Reinstall plugins from where they were installed from. No ID updates them all |
 | `yags plugin remove ID` | Remove a user plugin. Bundled plugins can only be disabled |
 | `yags plugin reload` | Reload all plugins, without logging out |
 | `yags plugin dir` | Print the user plugins folder |
