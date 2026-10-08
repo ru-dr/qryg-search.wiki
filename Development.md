@@ -78,3 +78,12 @@ dbus-run-session -- gnome-shell --headless --wayland --no-x11 --virtual-monitor 
 ```
 
 Use a separate `HOME` and `GSETTINGS_BACKEND=keyfile` so your real session isn't touched.
+
+## CI and releases
+
+- Every push and pull request runs `make check` and builds the extension bundle on GitHub Actions.
+- `main` is protected. Changes go through a pull request, CI must pass, and pull requests are squash-merged.
+- Release tags (`v*`) can't be moved or deleted.
+- To release, run `python3 scripts/release.py bump X.Y.Z` on a branch, merge the pull request, then tag `vX.Y.Z` on `main` and push the tag. The release workflow checks the version, builds `yags@ru-dr.shell-extension.zip` and publishes a GitHub release with the changelog notes.
+
+The full process is in [CONTRIBUTING.md](https://github.com/ru-dr/yags/blob/main/CONTRIBUTING.md).
