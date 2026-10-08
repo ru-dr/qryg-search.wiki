@@ -13,7 +13,7 @@ yags reset KEY       # or: yags reset --all
 
 | Setting | Default | Values |
 |---|---|---|
-| `style` | `mac` | `mac`, `powertoys` |
+| `style` | empty | Name of a CSS file in `~/.config/yags/styles`, without `.css`. Empty uses the built-in look |
 | `theme-preference` | `default` | `default` (follow system), `dark`, `light` |
 | `accent-color` | `#0a84ff` | `#rrggbb` |
 | `corner-radius` | `26` | 0–40 px (card; bar, rows, preview scale with it) |
@@ -84,7 +84,8 @@ File search, clipboard and currency are plugins now, so they are turned off with
 |---|---|
 | Settings | dconf, `/org/gnome/shell/extensions/yags/` |
 | Bookmarks | `~/.config/yags/bookmarks.json` |
-| Generated theme | `~/.cache/yags/custom.css` (rewritten whenever you change a look setting) |
+| Custom styles | `~/.config/yags/styles/NAME.css` |
+| Generated theme | `~/.cache/yags/custom.css` (rewritten whenever you change a look setting or your style) |
 | Currency rates | `~/.cache/yags/plugins/currency/rates.json` |
 | Your plugins | `~/.local/share/yags/plugins/` |
 | Plugin cache and config | `~/.cache/yags/plugins/<id>/`, `~/.config/yags/plugins/<id>/` |

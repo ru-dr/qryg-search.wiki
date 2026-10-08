@@ -5,7 +5,7 @@ Open it with `yags prefs`, or from the Extensions app.
 | Page | Contents |
 |---|---|
 | **Keyboard** | Record a new toggle shortcut (it must include Super, Ctrl or Alt; `Esc` cancels), and reset to Super + Space |
-| **Appearance** | Style (macOS or PowerToys), theme, accent colour, placeholder, width, top offset, rows per section, corner radius, opacity, font size |
+| **Appearance** | Style (built-in or one of your CSS styles, with a button to open the styles folder), theme, accent colour, placeholder, width, top offset, rows per section, corner radius, opacity, font size |
 | **Features** | A switch for every interface feature |
 | **Plugins** | Every plugin, with its settings. See below |
 | **Bookmarks** | Add bookmarks (name and target, with file and folder pickers), see them all, delete them |

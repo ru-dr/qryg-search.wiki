@@ -31,7 +31,10 @@
 | `yags feature on\|off NAME… \| all` | Toggle features |
 | `yags source [list]` (alias `provider`) | Search sources and plugins, and their state |
 | `yags source on\|off NAME… \| all` | Toggle sources (`contacts`, `calendar`, `files`, …) |
-| `yags style [mac\|powertoys]` | Show or set the style |
+| `yags style [list]` | List custom styles and show the active one |
+| `yags style use NAME` / `off` | Apply a style, or go back to the built-in look |
+| `yags style new NAME [FILE]` | Create a style from the example or from FILE |
+| `yags style rm NAME` / `path NAME` / `dir` | Remove a style, or print its path or the styles folder |
 | `yags theme [default\|dark\|light]` | Show or set the theme |
 | `yags shortcut [ACCEL]` | Show or set the toggle shortcut (`super+space`, `ctrl+alt+k`, `<Super>space`), and warn about conflicts |
 | `yags accent [#rrggbb]` | Show or set the accent colour |

@@ -5,7 +5,7 @@
 ```
 extension.js                entry point
 prefs.js, prefs/            preferences window (GTK/Adw only), one file per page
-stylesheet.css              base styles (mac and powertoys)
+stylesheet.css              base styles
 schemas/                    GSettings schema
 bin/yags                    CLI launcher, runs cli/yags
 cli/yags/                   the yags CLI (Python)
@@ -17,7 +17,7 @@ cli/yags/                   the yags CLI (Python)
   bookmarks.py              bookmark store
   install.py                install, uninstall
 lib/app.js                  wires everything together
-lib/core/                   config, global shortcut, patcher, generated CSS, theme, bookmarks
+lib/core/                   config, global shortcut, patcher, generated CSS, user styles, theme, bookmarks
 lib/overview/               taking over the Overview search, workspace thumbnail tweaks
 lib/results/                result sections, layout and ordering, preview pane, filter scope
 lib/launcher/               the window, search bar, keys, completion, row actions, placement

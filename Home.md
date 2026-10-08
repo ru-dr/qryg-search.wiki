@@ -1,6 +1,6 @@
 # yags — Yet Another GNOME Search
 
-A macOS-inspired, keyboard-driven launcher for GNOME Shell 48 to 51 on Wayland, with PowerToys Run style plugins. Everything beyond GNOME's own search is a plugin you can turn off, give a new prefix, or write yourself.
+A macOS-inspired, keyboard-driven launcher for GNOME Shell 48 to 51 on Wayland, with a plugin system and custom CSS styles. Everything beyond GNOME's own search is a plugin you can turn off, give a new prefix, or write yourself.
 
 Press `Super + Space`, type, press `Enter`.
 

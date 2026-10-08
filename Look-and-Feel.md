@@ -60,15 +60,30 @@ Reopening shows your previous query, fully selected, so typing replaces it and `
 
 A slight spring when it opens. `yags feature off bounce` gives a plain fade instead.
 
-## Themes and styles
+## Themes
 
 ```bash
 yags theme default    # follow the system light/dark setting (live)
 yags theme dark
 yags theme light
-yags style mac        # default: floating pill and card
-yags style powertoys  # a single window with two-line rows, like PowerToys Run
 ```
+
+## Custom styles
+
+A style is a CSS file in `~/.config/yags/styles/`. It applies on top of the built-in look and overrides it, and every save applies straight away.
+
+```bash
+yags style new mine   # start from an example
+yags style use mine
+yags style off        # back to the built-in look
+```
+
+```css
+.yags-bar, .yags-results { border-radius: 0; border: 2px solid #ff375f; }
+.theme-light .yags-results { background-color: #ffffff; }
+```
+
+Selectors are scoped to yags automatically, and `.theme-light` targets light mode. The full selector list is in the [style guide](https://github.com/ru-dr/yags/blob/main/docs/STYLES.md).
 
 ## Customising the look
 
