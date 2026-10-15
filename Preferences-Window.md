@@ -6,7 +6,7 @@ Open it with `qryg prefs`, or from the Extensions app. The search button at the 
 |---|---|
 | **Keyboard** | Record a new toggle shortcut (it must include Super, Ctrl or Alt; `Esc` cancels), and reset to Super + Space |
 | **Appearance** | Style (built-in or one of your CSS styles, with a button to open the styles folder), theme, accent colour (with a colour picker), placeholder, width, top offset, rows per section, corner radius, opacity, font size, and a **Reset appearance** button for the accent colour, corner radius, opacity and font size |
-| **Features** | A switch for every interface feature |
+| **Features** | A switch for every interface feature, and **Result priority**: which kinds of result come first and give the Top Hit |
 | **Plugins** | Every plugin, with its prefix, usage examples and settings, and a box to install new ones. See below |
 | **Bookmarks** | Add bookmarks (an optional name and a target, with file and folder pickers), see them all, delete them |
 | **About** | Version, source, credits, licence |

@@ -48,17 +48,19 @@ qryg source on all
 
 ## Order
 
-Results appear in this order:
-1. Colours, calculator, units, currency, generators, time and session actions
-2. Apps
-3. Bookmarks
-4. Windows
-5. GNOME's search sources
-6. Files
-7. Clipboard
-8. Emoji
-9. Shell
-10. Processes
-11. Web
+Results are grouped by kind, in the order set by **result priority**. The first group with a match gives the **Top Hit**. The default order:
 
-Plugins choose their place with `position` and `priority` in their manifest (see [[Writing Plugins]]). The first result overall is the **Top Hit**, and a strong match from any plugin can become it.
+1. **Apps:** applications, system actions and [[Windows]]
+2. **Actions:** [[Calculator]], [[Units]], [[Currency]], [[Colors]], [[Time]], [[Generators]], [[Session]], [[Shell]], [[Processes]], and GNOME Settings
+3. **Files:** [[Files]]
+4. **Other:** [[Bookmarks]], [[Emoji]], [[Web Search]] and GNOME's other search sources
+5. **Clipboard:** [[Clipboard]]
+
+Change it in **Preferences → Features → Result priority**, or with the CLI. Kinds you leave out keep their default place:
+
+```bash
+qryg set result-priority 'files, apps'   # files first, so an exact file name becomes the Top Hit
+qryg reset result-priority               # back to apps first
+```
+
+Within one kind, plugins are ordered by `position` and `priority` in their manifest, and a plugin's scored results can move it up past others of the same kind (see [[Writing Plugins]]). A score never moves a plugin past a kind that comes earlier.

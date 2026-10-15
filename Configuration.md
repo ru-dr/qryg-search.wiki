@@ -33,6 +33,7 @@ Settings live in the GSettings schema `org.gnome.shell.extensions.qryg-search`. 
 | `toggle-shortcut` | `<Super>space` | Use `qryg shortcut super+space` |
 | `disabled-providers` | GNOME Calculator | Sources and plugins that are off. See [[Search Sources]] (`qryg source`) and [[Plugins]] (`qryg plugin disable`) |
 | `keywords` | `{}` | Your prefix changes, as JSON. Use `qryg keyword` (see [[Prefixes]]) |
+| `result-priority` | `apps, actions, files, general, clipboard` | Which kinds of result come first and give the Top Hit. See [[Search Sources#order]] |
 | `plugin-settings` | `{}` | Settings of plugins that don't map to a key below, as JSON. Use `qryg plugin config` |
 
 The schema also has `plugins-reload`, `plugins-reload-id` and `plugin-status`. QryG uses them to reload plugins and report plugin errors, so leave them to `qryg plugin reload` and the extension.
