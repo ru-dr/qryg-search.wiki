@@ -1,8 +1,25 @@
 # Calculator
 
-The calculator answers as soon as a query looks like math, a conversion or a generator keyword. No prefix is needed: `2^10/3`, `sqrt 2` and `2pi` all work on their own. `=` shows only calculator results, and makes it answer things that don't look like math by themselves, such as `= pi`. `Enter` copies the answer.
+The calculator answers as soon as a query looks like math. No prefix is needed: `2^10 / 3`, `sqrt 2` and `2pi` all work on their own. `=` shows only calculator results, and makes it answer things that don't look like math by themselves, such as `= pi`. `Enter` copies the answer.
 
-Math, units, currency, generators, time and colours are separate plugins (`calc`, `units`, `currency`, `generators`, `time`, `colors`). Each can be turned off with `yags plugin disable NAME`. See [[Plugins]].
+| | |
+|---|---|
+| Prefix | `=` (no space needed) |
+| Without the prefix | Yes |
+| Plugin id | `calc` |
+
+Units, currency, generators, time and colours are separate plugins, each with its own page: [[Units]], [[Currency]], [[Generators]], [[Time]] and [[Colors]]. See [[Plugins]].
+
+## Examples
+
+| Type | What it does |
+|---|---|
+| `=2^10 / 3` | Math, without the prefix too |
+| `=sqrt 2 + pi` | Functions and constants |
+| `=0xff to bin` | Convert between hex, binary, octal and decimal |
+| `=0b1010 & 0xf` | Bitwise operators |
+
+Type `=` alone to see these in the search bar.
 
 ## Math
 
@@ -43,62 +60,12 @@ Math, units, currency, generators, time and colours are separate plugins (`calc`
 - When bitwise operators or base literals are used, the result also shows hex, binary and octal rows.
 - Shift amounts are limited to 0 to 1024.
 
-## Units
+## Settings
 
-Write `<amount> <unit> to|in|as <unit>`. The space between the number and the unit is optional (`10km to mi`).
-
-| Category | Units (and aliases) |
-|---|---|
-| Length | `mm cm m km in ft yd mi nmi µm nm` (`inch feet mile meter metre`…) |
-| Mass | `mg g kg t oz lb st` |
-| Volume | `ml cl dl l m3 gal qt pt cup floz tbsp tsp` |
-| Area | `mm2 cm2 m2 km2 ha acre ft2 in2 mi2` (`sqft sqm`) |
-| Time | `ns µs ms s min h d wk mo yr` |
-| Speed | `m/s km/h mph knot ft/s` (`kmh kph`) |
-| Data | `bit B KB MB GB TB PB KiB MiB GiB TiB Kb Mb Gb` (case matters: `Mb` is megabits) |
-| Pressure | `Pa kPa bar atm psi mmHg` |
-| Energy | `J kJ cal kcal Wh kWh eV` |
-| Angle | `rad deg grad turn` |
-| Temperature | `C F K` (`celsius fahrenheit kelvin`) |
-
-Examples: `10 km to mi`, `100 f in c`, `1 GiB to MB`, `100 Mb to MB`, `60 mph to km/h`, `2 cups to ml`, `1 kwh to kcal`.
-
-## Currency
-
-| Type | Result |
-|---|---|
-| `50 usd to inr` | `4,796.39 INR`, with the rate and its date |
-| `100 eur` | Converted into every currency in your `currencies` list |
-| `20$ to €` | The symbols `$ € £ ¥ ₹` work too |
-
-- Rates come from open.er-api.com. They're cached in `~/.cache/yags/plugins/currency/rates.json` and refreshed at most every 12 hours. A failed fetch retries after 10 minutes.
-- Set your list: `yags plugin config currency currencies 'USD, EUR, INR'` (or `yags set currencies …`)
-- Turn it off (no network requests at all): `yags plugin disable currency`
-
-## Generators
-
-| Type | Result |
-|---|---|
-| `uuid`, `guid` | A random UUID v4, lowercase and uppercase |
-| `md5 text`, `sha1 …`, `sha256 …`, `sha384 …`, `sha512 …` | The hash of the text |
-| `base64 hello` | `aGVsbG8=` |
-| `base64d aGVsbG8=` | `hello` |
-| `url a b&c` | `a%20b%26c` |
-| `urldecode a%20b` | `a b` |
-| `password`, `password 32` | A random password (default 20 characters) |
-| `random`, `random 50`, `random 10 20` | A random whole number |
-
-## Time
-
-| Type | Result |
-|---|---|
-| `now` (or `time`, `date`, `unix`, `epoch`, `timestamp`) | Local time, ISO 8601 UTC, Unix seconds, Unix milliseconds |
-| `1700000000` (10 digits) or `1700000000000` (13 digits) | That timestamp as a date |
-
-## Colours
-
-See [[Colors]].
+None.
 
 ## GNOME Calculator
 
-GNOME Calculator's own search source is **off by default**, because this plugin covers it. Turn it back on with `yags source on calculator`. Its answers then use the answer-first style too (`yags feature off calculator-style` shows them GNOME's way).
+GNOME Calculator's own search source is **off by default**, because this plugin covers it. Turn it back on with `qryg source on calculator`. Its answers then use the answer-first style too (`qryg feature off calculator-style` shows them GNOME's way).
+
+Turn the plugin off: `qryg plugin disable calc`

@@ -1,21 +1,36 @@
 # Files
 
-File results appear in normal searches (after two characters), or only file results with `f` and a space:
+Fast file search in your home folder, with the plocate index, recently used files and a live view of your home folders.
+
+| | |
+|---|---|
+| Prefix | `f` (with a space) |
+| Without the prefix | Yes, after two characters |
+| Plugin id | `files` |
+
+File results appear in normal searches, or only file results with `f` and a space:
 
 ```
-f report
-f cs6650 syllabus
+f invoice
+f report pdf
 ```
 
-`f` is a word prefix, so `firefox` is not a file search. Change it with `yags keyword files /` (see [[Prefixes]]).
+`f` is a word prefix, so `firefox` is not a file search. Change it with `qryg keyword files /` (see [[Prefixes]]).
+
+## Examples
+
+| Type | What it does |
+|---|---|
+| `f invoice` | Search file names with plocate |
+| `f report pdf` | Every word must match |
 
 ## How it searches
 
-1. **plocate index:** a fast, prebuilt index of the whole disk, filtered to your home folder. Queries take about 10 to 100 ms.
+1. **plocate index:** a fast, prebuilt index of the whole disk, filtered to your home folder.
 2. **Recently used files**, from GNOME's recent files list.
 3. **Fresh files:** a live listing of your home folder and your Desktop, Documents, Downloads, Pictures, Music and Videos folders, refreshed every 30 seconds. This covers files created since the index last updated.
 
-All words must appear in the file name.
+All words must appear in the file name, in any case. Without plocate installed, only recent and fresh files are found.
 
 Results are ranked by:
 - **name match:** exact, then starts with, then word start, then contains
@@ -25,16 +40,20 @@ Results are ranked by:
 
 Hidden files and folders, `node_modules`, `__pycache__`, `site-packages`, `dist-packages`, `vendor`, `target`, `venv` and the Trash are skipped.
 
-## Excluding paths
+## Settings
+
+| Setting | Key | What it does |
+|---|---|---|
+| Excluded paths | `exclude-paths` | Path fragments that never show up |
 
 Package caches and SDKs are excluded by default: `/go/pkg/mod/`, `/sdk/`, `/.cargo/`, `/.rustup/`.
 
 ```bash
-yags plugin config files exclude-paths '/go/pkg/mod/, /sdk/, /node_modules/, /Android/'
-yags reset exclude-paths
+qryg plugin config files exclude-paths '/go/pkg/mod/, /sdk/, /node_modules/, /Android/'
+qryg reset exclude-paths
 ```
 
-`yags set exclude-paths …` does the same. It is also under Files in Preferences → Plugins.
+`qryg set exclude-paths …` does the same. It is also under Files in Preferences → Plugins.
 
 ## Actions
 
@@ -55,10 +74,10 @@ plocate reindexes once a day. To refresh now:
 sudo updatedb
 ```
 
-`yags doctor` shows how old the index is.
+`qryg doctor` shows how old the index is.
 
 ## Turning it off
 
 ```bash
-yags plugin disable files
+qryg plugin disable files
 ```
